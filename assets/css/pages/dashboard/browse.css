@@ -46,6 +46,10 @@
   box-shadow: var(--shadowSortOn);
 }
 
+.sort-btn[aria-pressed="true"]:focus-visible {
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
 .chip-list {
   display: flex;
   flex-wrap: wrap;
