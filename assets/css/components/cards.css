@@ -263,6 +263,45 @@
   color: var(--muted);
 }
 
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 18px;
+}
+
+.listing-no-photo {
+  font-size: 40px;
+}
+
+.fav[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.fav[aria-pressed="true"]:hover {
+  color: var(--white);
+}
+
+.listing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash .listing-body {
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+.dash .listing-title {
+  font-size: 15px;
+}
+
+.dash .listing-price {
+  font-size: 19px;
+}
+
 @media (max-width: 520px) {
   .card {
     border-radius: var(--radiusCardMobile);

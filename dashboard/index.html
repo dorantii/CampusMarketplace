@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.52.0/font/lucide.css">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/layout/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/pages/dashboard/overview.css">
 </head>
 <body class="dash">
   <div class="dash-shell">
@@ -88,11 +89,119 @@
         <a class="top-avatar" href="profile.html" aria-label="Your profile"><span class="avatar avatar-accent">AK</span></a>
       </header>
 
-      <main class="dash-content"></main>
+      <main class="dash-content overview">
+        <section class="welcome panel-dark" aria-labelledby="welcome-title">
+          <svg class="welcome-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.3A8 8 0 0 1 19.5 9.3M20.3 6.4L19.5 9.3L17.1 7.5M19.5 14.7A8 8 0 0 1 4.5 14.7M3.7 17.6L4.5 14.7L6.9 16.5"></path><path d="M12 8.4L16 10.4L12 12.4L8 10.4Z" fill="currentColor" stroke-width="1.4"></path><path d="M9.9 11.5v1.9c0 .8 1 1.4 2.1 1.4s2.1-.6 2.1-1.4v-1.9" stroke-width="1.6"></path></svg>
+          <div class="welcome-text">
+            <h2 id="welcome-title">Welcome back</h2>
+            <p class="welcome-line"></p>
+          </div>
+          <div class="welcome-actions">
+            <a class="btn btn-p" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a>
+            <a class="btn btn-o" href="browse.html">Browse marketplace</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="stats-title">
+          <h2 class="sr" id="stats-title">Your numbers</h2>
+          <ul class="overview-stats">
+            <li>
+              <a class="stat-link" href="my-listings.html">
+                <span class="stat-top">
+                  <span class="icon-box"><i class="icon-tag" aria-hidden="true"></i></span>
+                  <span class="stat-note" id="note-active"></span>
+                </span>
+                <span class="stat-number">
+                  <span class="stat-value" id="stat-active"></span>
+                  <span class="stat-label">Active listings</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="stat-link" href="my-listings.html">
+                <span class="stat-top">
+                  <span class="icon-box"><i class="icon-wallet" aria-hidden="true"></i></span>
+                  <span class="stat-note" id="note-earned"></span>
+                </span>
+                <span class="stat-number">
+                  <span class="stat-value" id="stat-earned"></span>
+                  <span class="stat-label">Earned this semester</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="stat-link" href="swaps.html">
+                <span class="stat-top">
+                  <span class="icon-box"><i class="icon-arrow-left-right" aria-hidden="true"></i></span>
+                  <span class="stat-note">Review</span>
+                </span>
+                <span class="stat-number">
+                  <span class="stat-value" id="stat-offers"></span>
+                  <span class="stat-label">Swap offers waiting</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <div class="overview-columns">
+          <section class="picked" aria-labelledby="picked-title">
+            <div class="panel-head">
+              <h2 id="picked-title">Picked for you</h2>
+              <a class="btn btn-ghost btn-sm" href="browse.html">See all<i class="icon-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="listing-grid picked-grid"></div>
+          </section>
+
+          <div class="overview-side">
+            <section class="dash-panel" aria-labelledby="offers-title">
+              <div class="panel-head">
+                <h2 id="offers-title">Swap offers</h2>
+                <a class="btn btn-ghost btn-sm" href="swaps.html">Review</a>
+              </div>
+              <ul class="offer-rows"></ul>
+              <p class="offers-empty" hidden>No open offers right now.</p>
+            </section>
+
+            <section class="dash-panel" aria-labelledby="activity-title">
+              <div class="panel-head">
+                <h2 id="activity-title">Recent activity</h2>
+              </div>
+              <ul class="activity-rows"></ul>
+            </section>
+          </div>
+        </div>
+
+        <section class="dash-panel" aria-labelledby="mine-title">
+          <div class="panel-head">
+            <h2 id="mine-title">Your listings</h2>
+            <a class="btn btn-ghost btn-sm" href="my-listings.html">Manage</a>
+          </div>
+          <ul class="my-rows"></ul>
+        </section>
+      </main>
     </div>
   </div>
 
   <div class="toast-region" role="status"></div>
+
+  <template id="picked-card">
+    <article class="card listing">
+      <div class="listing-media">
+        <img class="listing-photo" alt="" width="800" height="600" loading="lazy">
+        <i class="icon-package listing-no-photo" aria-hidden="true"></i>
+        <button class="fav" type="button" aria-pressed="false"><i class="icon-heart" aria-hidden="true"></i></button>
+      </div>
+      <div class="listing-body">
+        <p class="listing-meta"><span class="listing-cat"></span><span class="listing-time"></span></p>
+        <h3 class="listing-title"><a class="listing-link" href=""></a></h3>
+        <div class="listing-row">
+          <span class="badge badge-cond"></span>
+          <span class="listing-price"></span>
+        </div>
+      </div>
+    </article>
+  </template>
 
   <template id="activity-row">
     <li>
@@ -116,8 +225,11 @@
   <script src="../assets/js/utils/format.js"></script>
   <script src="../assets/js/utils/storage.js"></script>
   <script src="../assets/js/utils/auth.js"></script>
+  <script src="../assets/js/data/listings.js"></script>
   <script src="../assets/js/data/users.js"></script>
   <script src="../assets/js/components/toast.js"></script>
   <script src="../assets/js/components/sidebar.js"></script>
+  <script src="../assets/js/components/listing-card.js"></script>
+  <script src="../assets/js/pages/dashboard/overview.js"></script>
 </body>
 </html>
