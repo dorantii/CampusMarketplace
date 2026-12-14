@@ -1,0 +1,321 @@
+/* ========================================
+   Listing details popup (issue #31)
+   Follows the "Listing detail & swap offer" screen in the Dashboard design:
+   photo on the left half, details on the right half.
+   ======================================== */
+
+/* The popup itself (<dialog>) */
+.modal {
+  width: 880px;
+  max-width: calc(100% - 32px);     /* never wider than the screen */
+  max-height: calc(100% - 32px);    /* never taller than the screen */
+  margin: auto;                     /* centered */
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background-color: var(--bg);        /* cream */
+  color: var(--text);                   /* dark brown text */
+  box-shadow: var(--shadowPhoto);
+  overflow-y: auto;                 /* scrolls if it is taller than the screen */
+}
+
+/* When the popup is open, it fades in and rises (rise-in and fade-in are in animations.css) */
+.modal[open] {
+  animation: rise-in 0.3s ease;
+}
+
+/* The dark layer behind the popup */
+.modal::backdrop {
+  background-color: var(--backdrop);
+  animation: fade-in 0.3s ease;
+}
+
+/* Two equal columns: photo on the left, details on the right */
+.modal-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Left side: photo ---------- */
+
+/* The photo fills the whole left half */
+.modal-photo {
+  position: relative;               /* so the dots can sit on top of it */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  background-color: var(--photo);        /* grey-beige, shows when there is no photo */
+  color: var(--accentText);                   /* coral icon */
+  font-size: 96px;
+}
+
+.modal-img {
+  position: absolute;               /* covers the whole photo area */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                /* fills the box without stretching */
+}
+
+/* The three small dots, at the bottom left of the photo */
+.modal-dots {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+}
+
+.modal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--borderStrong);        /* light */
+}
+
+.modal-dot-active {
+  background-color: var(--text);        /* dark: the photo you are looking at */
+}
+
+/* ---------- Right side: details ---------- */
+
+.modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+}
+
+/* "Electronics · Yesterday · 150 views" and the close button */
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-meta {
+  font-size: 13px;
+  color: var(--muted);                   /* grey-brown */
+}
+
+/* Round white close button */
+.modal-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--card);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Big price, condition badge and swap tag in one row */
+.modal-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-price {
+  margin-right: 4px;
+  font-family: var(--fontDisplay);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.modal-desc {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* The seller box: a white card */
+.modal-seller {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--card);        /* white card */
+}
+
+.modal-seller-text {
+  flex: 1;                          /* takes the free space, pushes the place to the right */
+}
+
+.modal-seller-name {
+  font-weight: 600;
+}
+
+.modal-seller-sub,
+.modal-where {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.modal-where {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Buttons row */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;                 /* sits at the bottom */
+}
+
+.modal-actions .btn {
+  flex: 1;                          /* buttons share the width */
+}
+
+/* "Offer a swap": dark brown button, like in the design */
+.modal-offer-btn {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+/* The heart: a round white button */
+.modal-heart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background-color: var(--card);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* The heart when the item is saved: coral */
+.modal-heart[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--warningBg);
+  color: var(--accent);
+}
+
+/* ---------- Swap offer form ---------- */
+
+.modal-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.offer-items {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.offer-legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.offer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* One of your items: a radio button inside a label */
+.offer-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--card);        /* white card */
+  cursor: pointer;
+}
+
+/* The message when all your items are sold */
+.offer-none {
+  padding: 14px;
+  border-radius: 14px;
+  background-color: var(--alt);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.offer-option-title {
+  flex: 1;
+}
+
+.offer-option-price {
+  font-weight: 600;
+}
+
+/* The radio button gets the coral color */
+.offer-option input {
+  accent-color: var(--accent);
+}
+
+/* The chosen item gets a coral border */
+.offer-option:has(input:checked) {
+  border-color: var(--accent);
+  background-color: var(--warningBg);
+}
+
+/* Visible focus on the chosen item when you move with the keyboard (the buttons get theirs from reset.css) */
+.offer-option:has(input:focus-visible) {
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 960px) {
+  .modal-box {
+    grid-template-columns: 1fr;     /* one column: photo on top, details under it */
+  }
+
+  .modal-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;            /* photo shape: 4 wide, 3 tall */
+    font-size: 80px;
+  }
+
+  .modal-info {
+    padding: 20px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+  }
+
+  .modal-price {
+    font-size: 28px;
+  }
+}
+
+/* ---------- Reduce motion ---------- */
+/* No animation when "reduce motion" is turned on */
+@media (prefers-reduced-motion: reduce) {
+  .modal[open],
+  .modal::backdrop {
+    animation: none;
+  }
+}

@@ -143,6 +143,79 @@
     </div>
   </div>
 
+  <!-- Listing details popup (issue #31). It starts empty: modal.js fills it in when a card is clicked. -->
+  <dialog class="modal" aria-labelledby="modal-title">
+    <div class="modal-box">
+
+      <!-- Left side: the photo, with the three dots on it -->
+      <div class="modal-photo">
+        <img class="modal-img" src="" alt="">
+        <i class="icon-package modal-no-photo" aria-hidden="true"></i>
+        <div class="modal-dots" aria-hidden="true">
+          <span class="modal-dot modal-dot-active"></span>
+          <span class="modal-dot"></span>
+          <span class="modal-dot"></span>
+        </div>
+      </div>
+
+      <!-- Right side: the details -->
+      <div class="modal-info">
+
+        <!-- Category · time · views, with the close button -->
+        <div class="modal-top">
+          <p class="modal-meta"></p>
+          <button class="modal-close" type="button" aria-label="Close"><i class="icon-x" aria-hidden="true"></i></button>
+        </div>
+
+        <h2 class="modal-title" id="modal-title"></h2>
+
+        <!-- Big price, condition badge and swap tag in one row -->
+        <div class="modal-price-row">
+          <p class="modal-price"></p>
+          <span class="badge badge-cond modal-cond"></span>
+          <span class="badge badge-outline badge-swap modal-swap-tag">Swap available</span>
+        </div>
+
+        <p class="modal-desc"></p>
+
+        <!-- The seller box -->
+        <div class="modal-seller">
+          <span class="avatar modal-initials"></span>
+          <div class="modal-seller-text">
+            <p class="modal-seller-name"></p>
+            <p class="modal-seller-sub"></p>
+          </div>
+          <p class="modal-where"><i class="icon-map-pin" aria-hidden="true"></i><span class="modal-where-text"></span></p>
+        </div>
+
+        <!-- Buttons: Offer a swap + heart -->
+        <div class="modal-actions">
+          <button class="btn modal-offer-btn" type="button"><i class="icon-arrow-left-right" aria-hidden="true"></i>Offer a swap</button>
+          <button class="modal-heart" type="button" aria-label="Save item" aria-pressed="false"><i class="icon-heart" aria-hidden="true"></i></button>
+        </div>
+
+        <!-- The swap offer form. It is hidden until you click "Offer a swap". -->
+        <form class="modal-offer" hidden>
+          <fieldset class="offer-items">
+            <legend class="offer-legend">Offer one of your items</legend>
+            <div class="offer-list"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="offer-cash">Add cash (optional)</label>
+            <input class="input" id="offer-cash" type="number" min="0" step="1" placeholder="€0">
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-s offer-back" type="button">Back</button>
+            <button class="btn btn-p offer-send" type="submit">Send swap offer</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast-region" role="status"></div>
 
   <template id="market-card">
@@ -198,5 +271,6 @@
   <script src="../assets/js/components/sidebar.js"></script>
   <script src="../assets/js/components/listing-card.js"></script>
   <script src="../assets/js/pages/dashboard/browse.js"></script>
+  <script src="../assets/js/components/modal.js"></script>
 </body>
 </html>

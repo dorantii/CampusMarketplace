@@ -7,5 +7,6 @@
 @import url("components/header.css");
 @import url("components/sidebar.css");
 @import url("components/toast.css");
+@import url("components/modal.css");
 @import url("utilities/animations.css");
 @import url("utilities/helpers.css");
