@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swaps · CampusSwap</title>
+  <meta name="description" content="Swap offers you have received and sent on CampusSwap: accept, decline or cancel them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@1.52.0/font/lucide.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/pages/dashboard/swaps.css">
+</head>
+<body class="dash">
+  <div class="dash-shell">
+    <aside class="side" id="side" aria-label="Dashboard navigation">
+      <div class="side-head">
+        <a class="logo" href="../index.html" aria-label="CampusSwap home">
+          <span class="logo-mark"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.3A8 8 0 0 1 19.5 9.3M20.3 6.4L19.5 9.3L17.1 7.5M19.5 14.7A8 8 0 0 1 4.5 14.7M3.7 17.6L4.5 14.7L6.9 16.5"></path><path d="M12 8.4L16 10.4L12 12.4L8 10.4Z" fill="currentColor" stroke-width="1.4"></path><path d="M9.9 11.5v1.9c0 .8 1 1.4 2.1 1.4s2.1-.6 2.1-1.4v-1.9" stroke-width="1.6"></path></svg></span>
+          <span class="logo-name">Campus<span>Swap</span></span>
+        </a>
+        <button class="icon-btn side-close" type="button" aria-label="Close navigation">
+          <i class="icon-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main">
+        <p class="nav-label" id="nav-marketplace">Marketplace</p>
+        <ul aria-labelledby="nav-marketplace">
+          <li><a class="nav-link" href="index.html"><i class="icon-layout-grid" aria-hidden="true"></i>Overview</a></li>
+          <li><a class="nav-link" href="browse.html"><i class="icon-shopping-bag" aria-hidden="true"></i>Marketplace</a></li>
+          <li><a class="nav-link" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a></li>
+          <li><a class="nav-link" href="swaps.html" aria-current="page"><i class="icon-arrow-left-right" aria-hidden="true"></i>Swaps<span class="nav-count" hidden></span></a></li>
+        </ul>
+        <p class="nav-label" id="nav-account">Account</p>
+        <ul aria-labelledby="nav-account">
+          <li><a class="nav-link" href="my-listings.html"><i class="icon-tag" aria-hidden="true"></i>My listings</a></li>
+          <li><a class="nav-link" href="saved.html"><i class="icon-heart" aria-hidden="true"></i>Saved</a></li>
+          <li><a class="nav-link" href="profile.html"><i class="icon-user" aria-hidden="true"></i>Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="side-foot">
+        <div class="panel-dark sell-card">
+          <p class="sell-card-title">Got something to sell?</p>
+          <p class="sell-card-text">Posting takes about a minute.</p>
+          <a class="btn btn-p btn-sm" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a>
+        </div>
+        <div class="side-user">
+          <span class="avatar avatar-accent" aria-hidden="true">AK</span>
+          <p class="side-user-info"><strong>Arta Krasniqi</strong><span>Computer Science</span></p>
+          <a class="icon-btn side-logout" href="../index.html" aria-label="Log out"><i class="icon-log-out" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="side-backdrop" hidden></div>
+
+    <div class="dash-main">
+      <header class="dash-top">
+        <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+          <i class="icon-menu" aria-hidden="true"></i>
+        </button>
+        <div class="top-title">
+          <h1>Swaps</h1>
+          <p class="top-sub">Offers you’ve received and sent</p>
+        </div>
+        <form class="searchbox top-search" action="browse.html" role="search">
+          <i class="icon-search" aria-hidden="true"></i>
+          <label class="sr" for="top-search">Search the marketplace</label>
+          <input id="top-search" type="search" name="q" placeholder="Search the marketplace…">
+        </form>
+        <div class="notif">
+          <button class="icon-btn notif-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-drop">
+            <i class="icon-bell" aria-hidden="true"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="notif-drop" id="notif-drop" role="dialog" aria-labelledby="notif-title" hidden>
+            <div class="notif-head">
+              <p class="notif-title" id="notif-title">Notifications</p>
+              <button class="btn btn-ghost btn-sm notif-read" type="button">Mark all read</button>
+            </div>
+            <ul class="notif-list"></ul>
+          </div>
+        </div>
+        <a class="btn btn-p top-post" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a>
+        <a class="top-avatar" href="profile.html" aria-label="Your profile"><span class="avatar avatar-accent">AK</span></a>
+      </header>
+
+      <main class="dash-content">
+        <div class="swap-tabs" role="group" aria-label="Swap offers">
+          <button class="swap-tab" type="button" data-tab="received" aria-pressed="true">Received <span class="swap-tab-count"></span></button>
+          <button class="swap-tab" type="button" data-tab="sent" aria-pressed="false">Sent</button>
+          <button class="swap-tab" type="button" data-tab="history" aria-pressed="false">History</button>
+        </div>
+
+        <div class="offer-grid"></div>
+
+        <p class="offer-empty" hidden>Nothing here yet. Find items tagged “Swap” in the <a href="browse.html">marketplace</a> to send an offer.</p>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" role="status"></div>
+
+  <template id="activity-row">
+    <li>
+      <a class="notif-row" href="">
+        <span class="icon-box notif-icon"><i aria-hidden="true"></i></span>
+        <span class="notif-text">
+          <span class="notif-what"></span>
+          <span class="notif-time"></span>
+        </span>
+      </a>
+    </li>
+  </template>
+
+  <template id="toast-template">
+    <div class="toast">
+      <span class="icon-box icon-box-round toast-check"><i class="icon-check" aria-hidden="true"></i></span>
+      <span class="toast-text"></span>
+    </div>
+  </template>
+
+  <template id="offer-card">
+    <article class="offer">
+      <div class="offer-head">
+        <span class="avatar offer-initials"></span>
+        <div class="offer-who">
+          <p class="offer-title"></p>
+          <p class="offer-when"></p>
+        </div>
+        <span class="offer-status"></span>
+      </div>
+
+      <div class="offer-trade">
+        <div class="offer-side">
+          <p class="offer-label">You give</p>
+          <div class="offer-item">
+            <span class="offer-icon"><i class="offer-give-icon" aria-hidden="true"></i></span>
+            <p class="offer-give"></p>
+          </div>
+        </div>
+        <span class="offer-swap-icon"><i class="icon-arrow-left-right" aria-hidden="true"></i></span>
+        <div class="offer-side">
+          <p class="offer-label">You get</p>
+          <div class="offer-item">
+            <span class="offer-icon"><i class="offer-get-icon" aria-hidden="true"></i></span>
+            <div>
+              <p class="offer-get"></p>
+              <p class="offer-cash"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="offer-note"></blockquote>
+
+      <div class="offer-actions">
+        <button class="btn btn-ghost btn-sm offer-decline" type="button">Decline</button>
+        <button class="btn btn-p btn-sm offer-accept" type="button">Accept swap</button>
+        <button class="btn btn-ghost btn-sm offer-cancel" type="button">Cancel offer</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="../assets/js/utils/format.js"></script>
+  <script src="../assets/js/utils/storage.js"></script>
+  <script src="../assets/js/utils/auth.js"></script>
+  <script src="../assets/js/data/users.js"></script>
+  <script src="../assets/js/components/toast.js"></script>
+  <script src="../assets/js/components/sidebar.js"></script>
+  <script src="../assets/js/pages/dashboard/swaps.js"></script>
+</body>
+</html>
