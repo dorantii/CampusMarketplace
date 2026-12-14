@@ -13,38 +13,21 @@
   padding: 0;
   border: 0;
   border-radius: 24px;
-  background-color: #FCF2E5;        /* cream */
-  color: #524646;                   /* dark brown text */
-  box-shadow: 0 30px 80px -30px rgba(30, 25, 20, 0.5);
+  background-color: var(--bg);        /* cream */
+  color: var(--text);                   /* dark brown text */
+  box-shadow: var(--shadowPhoto);
   overflow-y: auto;                 /* scrolls if it is taller than the screen */
 }
 
-/* When the popup is open, it fades in and rises */
+/* When the popup is open, it fades in and rises (rise-in and fade-in are in animations.css) */
 .modal[open] {
-  animation: modal-rise 0.3s ease;
+  animation: rise-in 0.3s ease;
 }
 
 /* The dark layer behind the popup */
 .modal::backdrop {
-  background-color: rgba(40, 30, 28, 0.45);
-  animation: modal-fade 0.3s ease;
-}
-
-/* The animations */
-@keyframes modal-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@keyframes modal-rise {
-  from {
-    opacity: 0;
-    transform: translateY(20px);    /* starts 20px lower */
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  background-color: var(--backdrop);
+  animation: fade-in 0.3s ease;
 }
 
 /* Two equal columns: photo on the left, details on the right */
@@ -62,8 +45,8 @@
   justify-content: center;
   align-items: center;
   min-height: 400px;
-  background-color: #E9E5D9;        /* grey-beige, shows when there is no photo */
-  color: #B13F1F;                   /* coral icon */
+  background-color: var(--photo);        /* grey-beige, shows when there is no photo */
+  color: var(--accentText);                   /* coral icon */
   font-size: 96px;
 }
 
@@ -89,11 +72,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #CFC3B0;        /* light */
+  background-color: var(--borderStrong);        /* light */
 }
 
 .modal-dot-active {
-  background-color: #524646;        /* dark: the photo you are looking at */
+  background-color: var(--text);        /* dark: the photo you are looking at */
 }
 
 /* ---------- Right side: details ---------- */
@@ -115,7 +98,7 @@
 
 .modal-meta {
   font-size: 13px;
-  color: #6B5F5D;                   /* grey-brown */
+  color: var(--muted);                   /* grey-brown */
 }
 
 /* Round white close button */
@@ -126,10 +109,10 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border: 1px solid #EADFCE;
+  border: 1px solid var(--border);
   border-radius: 50%;
-  background-color: #FFFAF3;
-  color: #524646;
+  background-color: var(--card);
+  color: var(--text);
   font-size: 18px;
   cursor: pointer;
 }
@@ -150,14 +133,14 @@
 
 .modal-price {
   margin-right: 4px;
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--fontDisplay);
   font-size: 34px;
   font-weight: 700;
 }
 
 .modal-desc {
   font-size: 15px;
-  color: #6B5F5D;
+  color: var(--muted);
 }
 
 /* The seller box: a white card */
@@ -167,9 +150,9 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid #EADFCE;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background-color: #FFFAF3;        /* white card */
+  background-color: var(--card);        /* white card */
 }
 
 .modal-seller-text {
@@ -183,7 +166,7 @@
 .modal-seller-sub,
 .modal-where {
   font-size: 13px;
-  color: #6B5F5D;
+  color: var(--muted);
 }
 
 .modal-where {
@@ -205,8 +188,8 @@
 
 /* "Offer a swap": dark brown button, like in the design */
 .modal-offer-btn {
-  background-color: #524646;
-  color: #FCF2E5;
+  background-color: var(--text);
+  color: var(--bg);
 }
 
 /* The heart: a round white button */
@@ -217,19 +200,19 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border: 1px solid #EADFCE;
+  border: 1px solid var(--border);
   border-radius: 50%;
-  background-color: #FFFAF3;
-  color: #524646;
+  background-color: var(--card);
+  color: var(--text);
   font-size: 18px;
   cursor: pointer;
 }
 
 /* The heart when the item is saved: coral */
 .modal-heart[aria-pressed="true"] {
-  border-color: #EC5B38;
-  background-color: #FBE4D8;
-  color: #EC5B38;
+  border-color: var(--accent);
+  background-color: var(--warningBg);
+  color: var(--accent);
 }
 
 /* ---------- Swap offer form ---------- */
@@ -263,10 +246,19 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border: 1.5px solid #EADFCE;
+  border: 1.5px solid var(--border);
   border-radius: 14px;
-  background-color: #FFFAF3;        /* white card */
+  background-color: var(--card);        /* white card */
   cursor: pointer;
+}
+
+/* The message when all your items are sold */
+.offer-none {
+  padding: 14px;
+  border-radius: 14px;
+  background-color: var(--alt);
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .offer-option-title {
@@ -279,21 +271,18 @@
 
 /* The radio button gets the coral color */
 .offer-option input {
-  accent-color: #EC5B38;
+  accent-color: var(--accent);
 }
 
 /* The chosen item gets a coral border */
 .offer-option:has(input:checked) {
-  border-color: #EC5B38;
-  background-color: #FFF6F2;
+  border-color: var(--accent);
+  background-color: var(--warningBg);
 }
 
-/* Visible focus when you move with the keyboard (Tab / arrow keys) */
-.offer-option:has(input:focus-visible),
-.modal-close:focus-visible,
-.modal-heart:focus-visible {
-  outline: 3px solid #EC5B38;
-  outline-offset: 2px;
+/* Visible focus on the chosen item when you move with the keyboard (the buttons get theirs from reset.css) */
+.offer-option:has(input:focus-visible) {
+  box-shadow: 0 0 0 4px var(--ring);
 }
 
 

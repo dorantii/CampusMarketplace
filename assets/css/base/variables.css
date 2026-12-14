@@ -64,6 +64,8 @@
   --shadowDropdown: 0 24px 48px -24px rgba(30, 25, 20, 0.5);
   --shadowToast: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
   --shadowDrawer: 20px 0 40px -20px rgba(0, 0, 0, 0.4);
+  --shadowSortOn: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadowSwitchKnob: 0 1px 3px rgba(0, 0, 0, 0.2);
 
   --radiusCard: 18px;
   --radiusCardMobile: 16px;

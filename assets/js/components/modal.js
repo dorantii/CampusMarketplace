@@ -25,6 +25,7 @@ const offerForm = document.querySelector('.modal-offer');
 const offerList = document.querySelector('.offer-list');
 const cashInput = document.querySelector('#offer-cash');
 const backButton = document.querySelector('.offer-back');
+const sendButton = document.querySelector('.offer-send');
 
 // 2. Remember which listing is open and which card opened it
 let currentListing = null;
@@ -102,10 +103,23 @@ const showOfferForm = () => {
       </label>`;
   });
 
+  // No unsold items: show a short message instead of the radio buttons
+  const nothingToOffer = myItems.length === 0;
+  if (nothingToOffer) {
+    offerList.innerHTML = '<p class="offer-none">All your items are sold, so there is nothing to offer yet. Post an item first.</p>';
+  }
+
   cashInput.value = '';
+  cashInput.closest('.field').hidden = nothingToOffer;
+  sendButton.hidden = nothingToOffer;
   modalButtons.hidden = true;
   offerForm.hidden = false;
-  offerList.querySelector('input').focus();
+
+  if (nothingToOffer) {
+    backButton.focus();
+  } else {
+    offerList.querySelector('input').focus();
+  }
 };
 
 // 6. Send the swap offer
@@ -160,37 +174,45 @@ const toggleSaved = () => {
   }
 
   saveToStorage('saved', saved);
+
+  // Keep the heart on the card the same as the heart in the popup
+  const cardHeart = openedFrom ? openedFrom.closest('.listing')?.querySelector('.fav') : null;
+  if (cardHeart) {
+    cardHeart.setAttribute('aria-pressed', heartButton.getAttribute('aria-pressed'));
+  }
 };
 
 // 8. Events
+// Only when the page has the popup (pages without it skip all of this)
+if (modal) {
+  // Clicking any card with data-listing-id opens the popup
+  document.addEventListener('click', (event) => {
+    const card = event.target.closest('[data-listing-id]');
+    if (!card) return;
 
-// Clicking any card with data-listing-id opens the popup
-document.addEventListener('click', (event) => {
-  const card = event.target.closest('[data-listing-id]');
-  if (!card) return;
+    event.preventDefault();   // if the card is a link, don't leave the page
+    openModal(Number(card.dataset.listingId), card);
+  });
 
-  event.preventDefault();   // if the card is a link, don't leave the page
-  openModal(Number(card.dataset.listingId), card);
-});
+  closeButton.addEventListener('click', closeModal);
+  offerButton.addEventListener('click', showOfferForm);
+  backButton.addEventListener('click', () => {
+    showButtons();
+    offerButton.focus();
+  });
+  heartButton.addEventListener('click', toggleSaved);
+  offerForm.addEventListener('submit', sendOffer);
 
-closeButton.addEventListener('click', closeModal);
-offerButton.addEventListener('click', showOfferForm);
-backButton.addEventListener('click', () => {
-  showButtons();
-  offerButton.focus();
-});
-heartButton.addEventListener('click', toggleSaved);
-offerForm.addEventListener('submit', sendOffer);
+  // A click on the dark background closes it (the backdrop counts as the <dialog> itself)
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
 
-// A click on the dark background closes it (the backdrop counts as the <dialog> itself)
-modal.addEventListener('click', (event) => {
-  if (event.target === modal) closeModal();
-});
-
-// Escape closes it
-modal.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    event.preventDefault();   // we close it ourselves, so focus goes back to the card
-    closeModal();
-  }
-});
+  // Escape closes it
+  modal.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();   // we close it ourselves, so focus goes back to the card
+      closeModal();
+    }
+  });
+}
