@@ -94,18 +94,18 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-const toTop = document.querySelector('.to-top');
+const $toTop = $('.to-top');
 const mobileScreen = window.matchMedia('(max-width: 520px)');
 
 const updateToTop = () => {
   const showAfter = mobileScreen.matches ? 400 : 500;
-  toTop.classList.toggle('is-visible', window.scrollY > showAfter);
+  $toTop.toggleClass('is-visible', $(window).scrollTop() > showAfter);
 };
 
-window.addEventListener('scroll', updateToTop, { passive: true });
+$(window).on('scroll', updateToTop);
 updateToTop();
 
-toTop.addEventListener('click', (event) => {
+$toTop.on('click', (event) => {
   event.preventDefault();
-  window.scrollTo({ top: 0 }); // header.css makes this smooth, and instant with reduced motion
+  $(window).scrollTop(0);
 });
