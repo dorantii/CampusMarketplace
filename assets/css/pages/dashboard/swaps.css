@@ -4,7 +4,7 @@
   margin-bottom: 20px;
   padding: 4px;
   border-radius: 999px;
-  background-color: #F2E7D7;
+  background-color: var(--alt);
 }
 
 .swap-tab {
@@ -12,7 +12,7 @@
   border: 0;
   border-radius: 999px;
   background-color: transparent;
-  color: #6B5F5D;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -20,18 +20,17 @@
 }
 
 .swap-tab:hover {
-  color: #524646;
+  color: var(--text);
 }
 
 .swap-tab[aria-pressed="true"] {
-  background-color: #FFFAF3;
-  color: #524646;
-  box-shadow: 0 2px 6px rgba(30, 25, 20, 0.08);
+  background-color: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadowFav);
 }
 
 .swap-tab:focus-visible {
-  outline: 3px solid #EC5B38;
-  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ring);
 }
 
 .offer-grid {
@@ -45,9 +44,9 @@
   flex-direction: column;
   gap: 16px;
   padding: 22px;
-  border: 1px solid #EADFCE;
+  border: 1px solid var(--border);
   border-radius: 22px;
-  background-color: #FFFAF3;
+  background-color: var(--card);
 }
 
 .offer-head {
@@ -66,7 +65,7 @@
 
 .offer-when {
   font-size: 13px;
-  color: #6B5F5D;
+  color: var(--muted);
 }
 
 .offer-status {
@@ -90,20 +89,20 @@
 
 .offer-status-pending,
 .offer-status-waiting {
-  background-color: #FBE4D8;
-  color: #B13F1F;
+  background-color: var(--warningBg);
+  color: var(--accentText);
 }
 
 .offer-status-accepted,
 .offer-status-completed {
-  background-color: #E6ECDD;
-  color: #5E7D55;
+  background-color: var(--successBg);
+  color: var(--success);
 }
 
 .offer-status-declined,
 .offer-status-cancelled {
-  background-color: #E9E5D9;
-  color: #6B5F5D;
+  background-color: var(--soft);
+  color: var(--muted);
 }
 
 .offer-trade {
@@ -120,7 +119,7 @@
   height: 100%;
   padding: 14px;
   border-radius: 16px;
-  background-color: #F2E7D7;
+  background-color: var(--alt);
 }
 
 .offer-label {
@@ -128,7 +127,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6B5F5D;
+  color: var(--muted);
 }
 
 .offer-item {
@@ -145,8 +144,8 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background-color: #FFFAF3;
-  color: #B13F1F;
+  background-color: var(--card);
+  color: var(--accentText);
   font-size: 18px;
 }
 
@@ -160,7 +159,7 @@
 .offer-cash {
   font-size: 13px;
   font-weight: 600;
-  color: #B13F1F;
+  color: var(--accentText);
 }
 
 .offer-swap-icon {
@@ -170,8 +169,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: #EC5B38;
-  color: #FFFFFF;
+  background-color: var(--accent);
+  color: var(--white);
   font-size: 16px;
 }
 
@@ -179,9 +178,9 @@
   margin: 0;
   padding: 10px 14px;
   border-radius: 12px;
-  background-color: #F2E7D7;
+  background-color: var(--alt);
   font-size: 14px;
-  color: #6B5F5D;
+  color: var(--muted);
 }
 
 .offer-actions {
@@ -191,32 +190,27 @@
   gap: 8px;
 }
 
-.offer-actions .btn:focus-visible {
-  outline: 3px solid #EC5B38;
-  outline-offset: 2px;
-}
-
 .offer-empty {
   padding: 48px 24px;
-  border: 1.5px dashed #CFC3B0;
+  border: 1.5px dashed var(--borderStrong);
   border-radius: 22px;
   text-align: center;
-  color: #6B5F5D;
+  color: var(--muted);
 }
 
 .offer-empty a {
-  color: #B13F1F;
+  color: var(--accentText);
   font-weight: 600;
   text-decoration: underline;
 }
 
-@media (max-width: 880px) {
+@media (max-width: 960px) {
   .offer-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .swap-tabs {
     display: flex;
   }
