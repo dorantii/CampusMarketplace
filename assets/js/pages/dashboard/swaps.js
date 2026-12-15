@@ -1,4 +1,3 @@
-const tabButtons = document.querySelectorAll('.swap-tab');
 const receivedCount = document.querySelector('.swap-tab-count');
 const offerGrid = document.querySelector('.offer-grid');
 const offerEmpty = document.querySelector('.offer-empty');
@@ -22,7 +21,7 @@ const changeStatus = (id, status, message) => {
   saveToStorage('swapOffers', offers);
   showOffers();
   showToast(message);
-  document.querySelector(`.swap-tab[data-tab="${currentTab}"]`).focus();
+  $(`.swap-tab[data-tab="${currentTab}"]`).trigger('focus');
 };
 
 const buildCard = (offer) => {
@@ -86,18 +85,22 @@ const showOffers = () => {
   offerGrid.replaceChildren(...shown.map(buildCard));
   offerEmpty.hidden = shown.length > 0;
 
-  tabButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.tab === currentTab));
+  $('.swap-tab').each(function () {
+    $(this).attr('aria-pressed', String($(this).data('tab') === currentTab));
   });
 
   updateCounts(offers);
 };
 
-tabButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    currentTab = button.dataset.tab;
-    showOffers();
-  });
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('.swap-tab').on('click', function () {
+  currentTab = $(this).data('tab');
+  showOffers();
+
+  if (!reduceMotion) {
+    $('.offer-grid, .offer-empty').hide().fadeIn(250);
+  }
 });
 
 showOffers();
