@@ -1,0 +1,160 @@
+.my-listings {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.my-listings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.listing-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--alt);
+}
+
+.listing-tab {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.listing-tab:hover {
+  color: var(--text);
+}
+
+.listing-tab[aria-pressed="true"] {
+  background-color: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadowFav);
+}
+
+.listing-tab:focus-visible {
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.my-listing-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.my-listing-list[hidden] {
+  display: none;
+}
+
+.my-listing-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.my-listing-row:last-child {
+  border-bottom: 0;
+}
+
+.my-listing-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.my-listing-title {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-listing-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.my-listing-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.my-listing-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.my-listing-price {
+  font-family: var(--fontDisplay);
+  font-size: 17px;
+  font-weight: 700;
+  min-width: 52px;
+  text-align: right;
+}
+
+.my-listing-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .my-listing-row {
+    flex-wrap: wrap;
+  }
+
+  .my-listing-actions {
+    order: 5;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .listing-tabs {
+    display: flex;
+  }
+
+  .listing-tab {
+    flex: 1;
+    padding: 8px 10px;
+  }
+
+  .my-listing-stats {
+    display: none;
+  }
+
+  .my-listing-row {
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-tab {
+    transition: none;
+  }
+}
