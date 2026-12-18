@@ -10,39 +10,36 @@ const getFiltered = () => {
   return myListings.filter((item) => item.status.toLowerCase() === currentFilter);
 };
 
+const rowTemplate = document.querySelector('#my-listing-row');
+
+const makeRow = (item) => {
+  const row = rowTemplate.content.firstElementChild.cloneNode(true);
+  const isSold = item.status === 'Sold';
+  const statusBtn = row.querySelector('.my-listing-status');
+  const removeBtn = row.querySelector('.my-listing-remove');
+
+  row.querySelector('.row-thumb i').className = `icon-${item.icon}`;
+  row.querySelector('.my-listing-title').textContent = item.title;
+  row.querySelector('.my-listing-meta').textContent = `${item.cat} · ${item.cond} · ${timeAgo(item.posted)}`;
+  row.querySelector('.my-listing-views').textContent = item.views;
+  row.querySelector('.my-listing-saves').textContent = item.saves;
+  row.querySelector('.pill').classList.add(`pill-${item.status.toLowerCase()}`);
+  row.querySelector('.pill').textContent = item.status;
+  row.querySelector('.my-listing-price').textContent = formatPrice(item.price);
+
+  statusBtn.textContent = isSold ? 'Relist' : 'Mark as sold';
+  statusBtn.dataset.action = isSold ? 'relist' : 'sold';
+  statusBtn.dataset.id = item.id;
+  removeBtn.dataset.action = 'remove';
+  removeBtn.dataset.id = item.id;
+  removeBtn.setAttribute('aria-label', `Remove ${item.title}`);
+
+  return row;
+};
+
 const renderRows = () => {
   const filtered = getFiltered();
-  listEl.innerHTML = '';
-
-  filtered.forEach((item) => {
-    const soldBtn = item.status !== 'Sold'
-      ? `<button class="btn btn-s btn-sm" type="button" data-action="sold" data-id="${item.id}" aria-label="Mark ${item.title} as sold">Mark as sold</button>`
-      : '';
-    const relistBtn = item.status !== 'Active'
-      ? `<button class="btn btn-s btn-sm" type="button" data-action="relist" data-id="${item.id}" aria-label="Relist ${item.title}">Relist</button>`
-      : '';
-
-    listEl.innerHTML += `
-      <li class="my-listing-row">
-        <span class="icon-box row-thumb"><i class="icon-${item.icon}" aria-hidden="true"></i></span>
-        <span class="my-listing-info">
-          <strong class="my-listing-title">${item.title}</strong>
-          <span class="my-listing-meta">${item.cat} · ${item.cond} · ${timeAgo(item.posted)}</span>
-        </span>
-        <span class="my-listing-stats">
-          <span class="my-listing-stat"><i class="icon-eye" aria-hidden="true"></i>${item.views}</span>
-          <span class="my-listing-stat"><i class="icon-heart" aria-hidden="true"></i>${item.saves}</span>
-        </span>
-        <span class="pill pill-${item.status.toLowerCase()}">${item.status}</span>
-        <strong class="my-listing-price">${formatPrice(item.price)}</strong>
-        <div class="my-listing-actions">
-          ${soldBtn}
-          ${relistBtn}
-          <button class="btn btn-ghost btn-sm" type="button" data-action="remove" data-id="${item.id}" aria-label="Remove ${item.title}">Remove</button>
-        </div>
-      </li>`;
-  });
-
+  listEl.replaceChildren(...filtered.map(makeRow));
   listEl.hidden = filtered.length === 0;
   emptyState.hidden = filtered.length > 0;
 };
@@ -66,15 +63,15 @@ listEl.addEventListener('click', (event) => {
   if (action === 'sold') {
     myListings = myListings.map((item) => item.id === id ? { ...item, status: 'Sold' } : item);
     saveToStorage('myListings', myListings);
-    showToast('Listing marked as sold.');
+    showToast('Marked as sold — nice one!');
   } else if (action === 'relist') {
     myListings = myListings.map((item) => item.id === id ? { ...item, status: 'Active' } : item);
     saveToStorage('myListings', myListings);
-    showToast('Listing is active again.');
+    showToast('Listing is live again');
   } else if (action === 'remove') {
     myListings = myListings.filter((item) => item.id !== id);
     saveToStorage('myListings', myListings);
-    showToast('Listing removed.');
+    showToast('Listing removed');
   }
 
   renderRows();

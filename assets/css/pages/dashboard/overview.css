@@ -227,39 +227,6 @@ a.row:hover {
   color: var(--muted);
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.pill::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.pill-active {
-  background: var(--successBg);
-  color: var(--success);
-}
-
-.pill-reserved {
-  background: var(--warningBg);
-  color: var(--accentText);
-}
-
-.pill-sold {
-  background: var(--soft);
-  color: var(--text);
-}
-
 .row-price {
   min-width: 52px;
   font-family: var(--fontDisplay);

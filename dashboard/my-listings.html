@@ -104,8 +104,7 @@
 
         <div class="empty-state" hidden>
           <span class="icon-box"><i class="icon-tag" aria-hidden="true"></i></span>
-          <h2>No listings here</h2>
-          <p>Listings in this category will show up here.</p>
+          <h2>No listings here yet.</h2>
           <a class="btn btn-s" href="sell.html"><i class="icon-plus" aria-hidden="true"></i>Post an item</a>
         </div>
       </main>
@@ -113,6 +112,26 @@
   </div>
 
   <div class="toast-region" role="status"></div>
+
+  <template id="my-listing-row">
+    <li class="my-listing-row">
+      <span class="icon-box row-thumb"><i aria-hidden="true"></i></span>
+      <span class="my-listing-info">
+        <strong class="my-listing-title"></strong>
+        <span class="my-listing-meta"></span>
+      </span>
+      <span class="my-listing-stats">
+        <span class="my-listing-stat"><i class="icon-eye" aria-hidden="true"></i><span class="my-listing-views"></span></span>
+        <span class="my-listing-stat"><i class="icon-heart" aria-hidden="true"></i><span class="my-listing-saves"></span></span>
+      </span>
+      <span class="pill"></span>
+      <strong class="my-listing-price"></strong>
+      <div class="my-listing-actions">
+        <button class="btn btn-s btn-sm my-listing-status" type="button"></button>
+        <button class="icon-btn my-listing-remove" type="button"><i class="icon-trash-2" aria-hidden="true"></i></button>
+      </div>
+    </li>
+  </template>
 
   <template id="activity-row">
     <li>
