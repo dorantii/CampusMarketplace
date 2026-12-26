@@ -16,12 +16,17 @@ const photoSlots = document.querySelectorAll('.photo-slot');
 const choiceGroups = document.querySelectorAll('[data-choice]');
 const swapSwitch = document.querySelector('.swap-row .switch-btn');
 const preview = document.querySelector('.sell-preview');
-const previewPhoto = preview.querySelector('.listing-photo');
 const previewIcon = preview.querySelector('.listing-no-photo');
+const previewTrack = preview.querySelector('.preview-track');
+const previewDots = preview.querySelector('.preview-dots');
+const previewArrows = preview.querySelectorAll('.preview-arrow');
+const slideTemplate = document.querySelector('#preview-slide');
+const dotTemplate = document.querySelector('#preview-dot');
 const startChoices = [...form.querySelectorAll('[aria-pressed="true"]')];
 const MAX_PHOTOS = 3;
 
 let photoUrls = [];
+let slideIndex = 0;
 
 const chosen = (name) => form.querySelector(`[data-choice="${name}"] [aria-pressed="true"]`).value;
 const isSwapOn = () => swapSwitch.getAttribute('aria-checked') === 'true';
@@ -58,6 +63,42 @@ const choose = (group, button) => {
   group.querySelectorAll('button').forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
 };
 
+const showSlide = () => {
+  previewTrack.style.setProperty('--slide', slideIndex);
+  [...previewDots.children].forEach((dot, index) => dot.setAttribute('aria-current', String(index === slideIndex)));
+};
+
+const moveSlide = (step) => {
+  slideIndex = (slideIndex + step + photoUrls.length) % photoUrls.length;
+  showSlide();
+};
+
+const showPreviewPhotos = () => {
+  const severalPhotos = photoUrls.length > 1;
+  slideIndex = Math.min(slideIndex, Math.max(photoUrls.length - 1, 0));
+
+  previewTrack.replaceChildren(...photoUrls.map((url, index) => {
+    const img = slideTemplate.content.firstElementChild.cloneNode(true);
+    img.src = url;
+    img.alt = `Preview of your photo ${index + 1}`;
+    return img;
+  }));
+
+  previewDots.replaceChildren(...photoUrls.map((url, index) => {
+    const dot = dotTemplate.content.firstElementChild.cloneNode(true);
+    dot.setAttribute('aria-label', `Show photo ${index + 1}`);
+    return dot;
+  }));
+
+  previewTrack.hidden = photoUrls.length === 0;
+  previewIcon.hidden = photoUrls.length > 0;
+  previewDots.hidden = !severalPhotos;
+  previewArrows.forEach((arrow) => {
+    arrow.hidden = !severalPhotos;
+  });
+  showSlide();
+};
+
 const showPhotos = () => {
   photoSlots.forEach((slot, index) => {
     const img = slot.querySelector('img');
@@ -66,9 +107,7 @@ const showPhotos = () => {
     if (photoUrls[index]) img.src = photoUrls[index];
   });
   photoInput.disabled = photoUrls.length === MAX_PHOTOS;
-  previewPhoto.hidden = photoUrls.length === 0;
-  previewIcon.hidden = photoUrls.length > 0;
-  if (photoUrls.length) previewPhoto.src = photoUrls[0];
+  showPreviewPhotos();
 };
 
 const removePhoto = (index) => {
@@ -126,6 +165,16 @@ photoSlots.forEach((slot, index) => {
     removePhoto(index);
     photoInput.focus();
   });
+});
+
+preview.querySelector('.preview-prev').addEventListener('click', () => moveSlide(-1));
+preview.querySelector('.preview-next').addEventListener('click', () => moveSlide(1));
+
+previewDots.addEventListener('click', (event) => {
+  const dot = event.target.closest('.preview-dot');
+  if (!dot) return;
+  slideIndex = [...previewDots.children].indexOf(dot);
+  showSlide();
 });
 
 document.querySelector('.sell-clear').addEventListener('click', () => {

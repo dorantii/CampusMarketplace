@@ -179,8 +179,11 @@
           <p class="preview-label" id="preview-label">Live preview</p>
           <article class="card listing sell-preview">
             <div class="listing-media">
-              <img class="listing-photo" alt="Preview of your first photo" hidden>
+              <div class="preview-track" hidden></div>
               <i class="icon-book-open listing-no-photo" aria-hidden="true"></i>
+              <button class="preview-arrow preview-prev" type="button" aria-label="Previous photo" hidden><i class="icon-chevron-left" aria-hidden="true"></i></button>
+              <button class="preview-arrow preview-next" type="button" aria-label="Next photo" hidden><i class="icon-chevron-right" aria-hidden="true"></i></button>
+              <div class="preview-dots" hidden></div>
             </div>
             <div class="listing-body">
               <div class="listing-meta"><span class="listing-cat">Books</span><span class="listing-time">Just now</span></div>
@@ -221,6 +224,14 @@
         </span>
       </a>
     </li>
+  </template>
+
+  <template id="preview-slide">
+    <img alt="">
+  </template>
+
+  <template id="preview-dot">
+    <button class="preview-dot" type="button"></button>
   </template>
 
   <template id="toast-template">
